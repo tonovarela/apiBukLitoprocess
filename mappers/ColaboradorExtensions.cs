@@ -144,8 +144,7 @@ public static class ColaboradorExtensions
             FactorJornada = colaborador.custom_attributes?.FactorJornada ?? String.Empty,
             Categoria = colaborador.custom_attributes?.TipoContrato ?? String.Empty,
             RFCBoss=colaborador.current_job?.boss?.rfc ?? String.Empty,
-
-            
+            Id_Vacante = colaborador.custom_attributes?.Solicitud ?? String.Empty,            
             LugarNacimiento = colaborador.custom_attributes?.lugarNacimiento ?? String.Empty,
             FechaAntiguedad=colaborador.active_since,
             esBecario = colaborador.current_job?.role?.name?.ToLower().Contains("becario") ?? false,

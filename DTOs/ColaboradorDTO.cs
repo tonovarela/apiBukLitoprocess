@@ -101,6 +101,9 @@ public class ColaboradorDTO
     public string?  Beneficiario2 { get; set; }
     public string?  Beneficiario3 { get; set; }
 
+
+    public string Id_Vacante { get; set; } =String.Empty;
+
     public string?  ParentescoBeneficiario1 { get; set; }
     public string?  ParentescoBeneficiario2 { get; set; }
     public string?  ParentescoBeneficiario3 { get; set; }

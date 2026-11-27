@@ -408,6 +408,11 @@ namespace apiBukLitoprocess.responseApi
         [JsonConverter(typeof(StringCustomConverter))]
         public string? idColaborador { get; set; }
 
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        [JsonPropertyName("#Solicitud")]
+        [JsonConverter(typeof(StringCustomConverter))]
+        public string? Solicitud { get; set; }
+
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         [JsonPropertyName("# Hijos")]
