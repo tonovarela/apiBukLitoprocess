@@ -343,6 +343,7 @@ public class ColaboradorService
         }
     }
 
+
     // Actualiza el colaborador si ya existe en Intelisis; si no, lo da de alta. Devuelve el detalle para bitácora.
     private async Task<string?> ProcesarActualizacionAsync(long idEmployeeBuk, string eventType, ColaboradorDTO colaborador)
     {
