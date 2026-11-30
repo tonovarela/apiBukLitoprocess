@@ -10,15 +10,10 @@ using Xunit;
 
 namespace apiBukLitoprocess.Tests;
 
-// Las pruebas que capturan la consola (EventLogger) no deben correr en paralelo con otras.
-[CollectionDefinition("Consola", DisableParallelization = true)]
-public class ConsolaCollection { }
-
 /// <summary>
-/// SPEC 03: conversión de #Solicitud a id_vacante y guardado en Buk.dbo.PersonalVacante
-/// desde el webhook. Todos los datos son sintéticos.
+/// SPEC 03 y 04: conversión de #Solicitud a id_vacante, guardado en Buk.dbo.PersonalVacante
+/// desde el webhook y su registro en la bitácora. Todos los datos son sintéticos.
 /// </summary>
-[Collection("Consola")]
 public class PersonalVacanteTests
 {
     private const long IdBuk = 12345;
@@ -159,34 +154,112 @@ public class PersonalVacanteTests
         vacantes.Verify(v => v.GuardarPersonalVacante(298, "1500", 12345), Times.Once);
     }
 
+    // ---------- SPEC 04: bitácora ----------
+
+    private static Mock<IVacanteRepository> VacantesQueDevuelven(ResultadoPersonalVacante resultado)
+    {
+        var vacantes = new Mock<IVacanteRepository>();
+        vacantes.Setup(v => v.GuardarPersonalVacante(It.IsAny<int>(), It.IsAny<string>(), It.IsAny<int>()))
+                .ReturnsAsync(resultado);
+        return vacantes;
+    }
+
+    private static void RegistroBitacora(Mock<IColaboradorRepository> repositorio, string estado, string evento, string detalle) =>
+        repositorio.Verify(r => r.InsertarBitacora(It.Is<BitacoraDTO>(b =>
+            b.Estado == estado && b.Evento == evento && b.IdEmpleado == IdBuk && b.Detalle == detalle)), Times.Once);
+
+    private static void SinBitacoraDeVacante(Mock<IColaboradorRepository> repositorio, string fragmento = "PersonalVacante") =>
+        repositorio.Verify(r => r.InsertarBitacora(It.Is<BitacoraDTO>(b =>
+            b.Detalle != null && b.Detalle.Contains(fragmento))), Times.Never);
+
+    [Theory]
+    [InlineData(ResultadoPersonalVacante.Actualizada, "PersonalVacante actualizada: vacante 298, personal 2002")]
+    [InlineData(ResultadoPersonalVacante.Insertada, "PersonalVacante insertada: vacante 298, personal 2002")]
+    public async Task Actualizacion_RegistraOkDeVacanteEnBitacora(ResultadoPersonalVacante resultadoRepo, string detalle)
+    {
+        var repositorio = RepositorioExistente("2002");
+        var vacantes = VacantesQueDevuelven(resultadoRepo);
+
+        var resultado = await CrearServicio(JsonBuk("\"298\""), repositorio, vacantes).handleEventWebhook(Payload("employee_update"));
+
+        Assert.False(resultado.IsError);
+        RegistroBitacora(repositorio, BitacoraEstado.Exito, "employee_update", detalle);
+    }
+
+    [Fact]
+    public async Task JobMovement_RegistraOkDeVacanteConEventoDelWebhook()
+    {
+        var repositorio = RepositorioExistente("2002");
+        var vacantes = VacantesQueDevuelven(ResultadoPersonalVacante.Actualizada);
+
+        var resultado = await CrearServicio(JsonBuk("\"298\""), repositorio, vacantes).handleEventWebhook(Payload("job_movement"));
+
+        Assert.False(resultado.IsError);
+        RegistroBitacora(repositorio, BitacoraEstado.Exito, "job_movement", "PersonalVacante actualizada: vacante 298, personal 2002");
+    }
+
+    [Fact]
+    public async Task Alta_RegistraOkDeVacanteConClaveNueva()
+    {
+        var repositorio = new Mock<IColaboradorRepository>();
+        repositorio.Setup(r => r.ObtenerPorUsuario(IdBuk.ToString())).ReturnsAsync((Colaborador?)null);
+        repositorio.Setup(r => r.ObtenerSiguienteClavePersonal(It.IsAny<bool>())).ReturnsAsync(1500);
+        var vacantes = VacantesQueDevuelven(ResultadoPersonalVacante.Insertada);
+
+        var resultado = await CrearServicio(JsonBuk("\"298\""), repositorio, vacantes).handleEventWebhook(Payload("employee_update"));
+
+        Assert.False(resultado.IsError);
+        RegistroBitacora(repositorio, BitacoraEstado.Exito, "employee_update", "PersonalVacante insertada: vacante 298, personal 1500");
+    }
+
+    [Fact]
+    public async Task Actualizacion_RegistraVacanteAntesQueOkDelWebhook()
+    {
+        var repositorio = RepositorioExistente("2002");
+        var bitacoras = new List<BitacoraDTO>();
+        repositorio.Setup(r => r.InsertarBitacora(It.IsAny<BitacoraDTO>()))
+                   .Callback<BitacoraDTO>(bitacoras.Add)
+                   .Returns(Task.CompletedTask);
+        var vacantes = VacantesQueDevuelven(ResultadoPersonalVacante.Actualizada);
+
+        var resultado = await CrearServicio(JsonBuk("\"298\""), repositorio, vacantes).handleEventWebhook(Payload("employee_update"));
+
+        Assert.False(resultado.IsError);
+        var oks = bitacoras.Where(b => b.Estado == BitacoraEstado.Exito).ToList();
+        Assert.Equal(2, oks.Count);
+        Assert.Equal("PersonalVacante actualizada: vacante 298, personal 2002", oks[0].Detalle);
+        Assert.False(oks[1].Detalle?.Contains("PersonalVacante") ?? false);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("\"\"")]
     [InlineData("\"   \"")]
-    public async Task SolicitudVaciaOAusente_NoGuardaNiRegistraLog(string? solicitud)
+    public async Task SolicitudVaciaOAusente_NoGuardaYRegistraOmitido(string? solicitud)
     {
+        var repositorio = RepositorioExistente();
         var vacantes = new Mock<IVacanteRepository>();
 
-        var (resultado, consola) = await ConConsolaCapturada(() =>
-            CrearServicio(JsonBuk(solicitud), RepositorioExistente(), vacantes).handleEventWebhook(Payload("employee_update")));
+        var resultado = await CrearServicio(JsonBuk(solicitud), repositorio, vacantes).handleEventWebhook(Payload("employee_update"));
 
         Assert.False(resultado.IsError);
+        Assert.Equal(200, resultado.StatusCode);
         NoGuardo(vacantes);
-        Assert.DoesNotContain("personal_vacante_omitida", consola);
+        RegistroBitacora(repositorio, BitacoraEstado.Omitido, "employee_update", "PersonalVacante omitida: sin #Solicitud");
     }
 
     [Fact]
-    public async Task SolicitudNoNumerica_NoGuardaYRegistraLog()
+    public async Task SolicitudNoNumerica_NoGuardaYRegistraOmitido()
     {
+        var repositorio = RepositorioExistente();
         var vacantes = new Mock<IVacanteRepository>();
 
-        var (resultado, consola) = await ConConsolaCapturada(() =>
-            CrearServicio(JsonBuk("\"ABC\""), RepositorioExistente(), vacantes).handleEventWebhook(Payload("employee_update")));
+        var resultado = await CrearServicio(JsonBuk("\"ABC\""), repositorio, vacantes).handleEventWebhook(Payload("employee_update"));
 
         Assert.False(resultado.IsError);
+        Assert.Equal(200, resultado.StatusCode);
         NoGuardo(vacantes);
-        Assert.Contains("personal_vacante_omitida", consola);
-        Assert.Contains("ABC", consola);
+        RegistroBitacora(repositorio, BitacoraEstado.Omitido, "employee_update", "PersonalVacante omitida: #Solicitud no numérico (ABC)");
     }
 
     [Fact]
@@ -205,6 +278,8 @@ public class PersonalVacanteTests
         repositorio.Verify(r => r.InsertarBitacora(It.Is<BitacoraDTO>(b =>
             b.Estado == BitacoraEstado.Error && b.Detalle!.StartsWith("Error al guardar PersonalVacante"))), Times.Once);
         repositorio.Verify(r => r.InsertarBitacora(It.Is<BitacoraDTO>(b => b.Estado == BitacoraEstado.Exito)), Times.Once);
+        repositorio.Verify(r => r.InsertarBitacora(It.Is<BitacoraDTO>(b =>
+            b.Detalle != null && b.Detalle.StartsWith("PersonalVacante "))), Times.Never);
     }
 
     [Fact]
@@ -221,6 +296,7 @@ public class PersonalVacanteTests
         Assert.False(resultado.IsError);
         historial.Verify(h => h.InsertarReingreso("1001"), Times.Once);
         NoGuardo(vacantes);
+        SinBitacoraDeVacante(repositorio);
     }
 
     [Fact]
@@ -228,14 +304,16 @@ public class PersonalVacanteTests
     {
         var historial = new Mock<IHistorialRepository>();
         historial.Setup(h => h.InsertarBaja(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>())).ReturnsAsync("99");
+        var repositorio = RepositorioExistente();
         var vacantes = new Mock<IVacanteRepository>();
 
-        var resultado = await CrearServicio(JsonBuk("\"298\"", "\"active_until\": \"2026-11-20\","), RepositorioExistente(), vacantes, historial)
+        var resultado = await CrearServicio(JsonBuk("\"298\"", "\"active_until\": \"2026-11-20\","), repositorio, vacantes, historial)
             .handleEventWebhook(Payload("job_termination"));
 
         Assert.False(resultado.IsError);
         historial.Verify(h => h.InsertarBaja(It.IsAny<string>(), It.IsAny<string>(), "1001"), Times.Once);
         NoGuardo(vacantes);
+        SinBitacoraDeVacante(repositorio);
     }
 
     [Fact]
@@ -248,21 +326,6 @@ public class PersonalVacanteTests
         Assert.False(resultado.IsError);
         Assert.Equal(200, resultado.StatusCode);
         repositorio.Verify(r => r.Actualizar(It.IsAny<ColaboradorDTO>()), Times.Once);
-    }
-
-    private static async Task<(GetColaboradorResult resultado, string consola)> ConConsolaCapturada(Func<Task<GetColaboradorResult>> accion)
-    {
-        var original = Console.Out;
-        using var escritor = new StringWriter();
-        Console.SetOut(escritor);
-        try
-        {
-            var resultado = await accion();
-            return (resultado, escritor.ToString());
-        }
-        finally
-        {
-            Console.SetOut(original);
-        }
+        SinBitacoraDeVacante(repositorio);
     }
 }

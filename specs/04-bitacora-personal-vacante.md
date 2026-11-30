@@ -1,6 +1,6 @@
 # SPEC 04 — Registrar en `BitacoraPersonal` el resultado de guardar `PersonalVacante`
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 03 (modifica `GuardarVacanteAsync` y `GuardarPersonalVacante`)
 > **Fecha:** 2026-11-30
 > **Objetivo:** Que cada vez que el webhook pase por `GuardarVacanteAsync` quede una fila propia en `Buk.dbo.BitacoraPersonal`, con el resultado de `PersonalVacante`: insertada, actualizada, omitida o con error.

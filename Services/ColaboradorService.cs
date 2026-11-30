@@ -471,8 +471,8 @@ public class ColaboradorService
         }
     }
 
-    // Upsert en Buk.dbo.PersonalVacante con la vacante de #Solicitud. Un valor vacío o no numérico
-    // se omite sin tocar la tabla; una falla se registra en bitácora sin romper el webhook.
+    // Upsert en Buk.dbo.PersonalVacante con la vacante de #Solicitud. Cada resultado (insertada,
+    // actualizada, omitida o error) deja su propia fila en bitácora; una falla no rompe el webhook.
     private async Task GuardarVacanteAsync(long idEmployeeBuk, string eventType, ColaboradorDTO colaborador, string personal)
     {
         if (_vacanteRepository is null)
@@ -481,14 +481,18 @@ public class ColaboradorService
         int? idVacante = colaborador.ObtenerIdVacante();
         if (idVacante is null)
         {
-            if (!string.IsNullOrWhiteSpace(colaborador.Id_Vacante))
-                EventLogger.Info("personal_vacante_omitida", new { idEmployeeBuk, valor = colaborador.Id_Vacante });
+            string motivo = string.IsNullOrWhiteSpace(colaborador.Id_Vacante)
+                ? "sin #Solicitud"
+                : $"#Solicitud no numérico ({colaborador.Id_Vacante})";
+            await RegistrarBitacoraAsync(BitacoraDTO.Omitido(idEmployeeBuk, eventType, $"PersonalVacante omitida: {motivo}"));
             return;
         }
 
         try
         {
-            await _vacanteRepository.GuardarPersonalVacante(idVacante.Value, personal, checked((int)idEmployeeBuk));
+            var resultado = await _vacanteRepository.GuardarPersonalVacante(idVacante.Value, personal, checked((int)idEmployeeBuk));
+            string accion = resultado == ResultadoPersonalVacante.Insertada ? "insertada" : "actualizada";
+            await RegistrarBitacoraAsync(BitacoraDTO.Exito(idEmployeeBuk, eventType, $"PersonalVacante {accion}: vacante {idVacante.Value}, personal {personal}"));
         }
         catch (Exception ex)
         {

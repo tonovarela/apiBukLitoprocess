@@ -13,6 +13,7 @@ public interface IVacanteRepository
     /// <summary>
     /// Upsert por id_colaborador en Buk.dbo.PersonalVacante: si el colaborador ya tiene fila,
     /// actualiza id_vacante y personal; si no, inserta. Siempre deja una sola fila por colaborador.
+    /// Devuelve si la fila se insertó o se actualizó.
     /// </summary>
-    Task GuardarPersonalVacante(int idVacante, string personal, int idColaborador);
+    Task<ResultadoPersonalVacante> GuardarPersonalVacante(int idVacante, string personal, int idColaborador);
 }

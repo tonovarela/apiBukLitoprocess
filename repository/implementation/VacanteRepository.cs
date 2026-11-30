@@ -108,7 +108,7 @@ public class VacanteRepository : IVacanteRepository
     /// Upsert por id_colaborador en Buk.dbo.PersonalVacante. La transaccion es necesaria para que
     /// UPDLOCK + SERIALIZABLE mantenga el bloqueo entre el UPDATE y el INSERT.
     /// </summary>
-    public async Task GuardarPersonalVacante(int idVacante, string personal, int idColaborador)
+    public async Task<ResultadoPersonalVacante> GuardarPersonalVacante(int idVacante, string personal, int idColaborador)
     {
         using var connection = (SqlConnection)_dbConnectionFactory.CreateConnection();
         using var tx = connection.BeginTransaction();
@@ -141,6 +141,8 @@ public class VacanteRepository : IVacanteRepository
             tx.Commit();
             _logger.LogInformation("PersonalVacante: {Accion} id_colaborador {IdColaborador}, personal {Personal}, vacante {IdVacante}",
                 filas == 0 ? "insertada" : "actualizada", idColaborador, personal, idVacante);
+
+            return filas == 0 ? ResultadoPersonalVacante.Insertada : ResultadoPersonalVacante.Actualizada;
         }
         catch
         {
