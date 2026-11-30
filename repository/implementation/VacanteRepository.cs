@@ -103,4 +103,49 @@ public class VacanteRepository : IVacanteRepository
             throw;
         }
     }
+
+    /// <summary>
+    /// Upsert por id_colaborador en Buk.dbo.PersonalVacante. La transaccion es necesaria para que
+    /// UPDLOCK + SERIALIZABLE mantenga el bloqueo entre el UPDATE y el INSERT.
+    /// </summary>
+    public async Task GuardarPersonalVacante(int idVacante, string personal, int idColaborador)
+    {
+        using var connection = (SqlConnection)_dbConnectionFactory.CreateConnection();
+        using var tx = connection.BeginTransaction();
+
+        const string sql = @"
+        DECLARE @actualizadas int;
+
+        UPDATE Buk.dbo.PersonalVacante WITH (UPDLOCK, SERIALIZABLE)
+        SET id_vacante = @IdVacante,
+            personal = @Personal
+        WHERE id_colaborador = @IdColaborador;
+
+        SET @actualizadas = @@ROWCOUNT;
+
+        IF @actualizadas = 0
+            INSERT INTO Buk.dbo.PersonalVacante (id_vacante, personal, id_colaborador)
+            VALUES (@IdVacante, @Personal, @IdColaborador);
+
+        SELECT @actualizadas;";
+
+        try
+        {
+            using var cmd = new SqlCommand(sql, connection, tx);
+            cmd.Parameters.Add("@IdVacante", SqlDbType.Int).Value = idVacante;
+            cmd.Parameters.Add("@Personal", SqlDbType.VarChar, 5).Value = personal;
+            cmd.Parameters.Add("@IdColaborador", SqlDbType.Int).Value = idColaborador;
+
+            var filas = Convert.ToInt32(await cmd.ExecuteScalarAsync());
+
+            tx.Commit();
+            _logger.LogInformation("PersonalVacante: {Accion} id_colaborador {IdColaborador}, personal {Personal}, vacante {IdVacante}",
+                filas == 0 ? "insertada" : "actualizada", idColaborador, personal, idVacante);
+        }
+        catch
+        {
+            RevertirTransaccion(tx);
+            throw;
+        }
+    }
 }

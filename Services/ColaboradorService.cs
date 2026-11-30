@@ -29,6 +29,7 @@ public class ColaboradorService
     private readonly IAusenciaRepository _ausenciaRepository;
     private readonly IEnumerable<IAccionCambioColaborador> _accionesCambio;
     private readonly IReingresoColaborador _reingreso;
+    private readonly IVacanteRepository? _vacanteRepository;
 
     private readonly HashSet<string> EventosValidos = new(StringComparer.OrdinalIgnoreCase){
         "employee_update",
@@ -41,7 +42,8 @@ public class ColaboradorService
                              IAusenciaRepository ausenciaRepository,
                              IHistorialRepository historialRepository,
                              IEnumerable<IAccionCambioColaborador>? accionesCambio = null,
-                             IReingresoColaborador? reingreso = null)
+                             IReingresoColaborador? reingreso = null,
+                             IVacanteRepository? vacanteRepository = null)
     {
         _restClient = restClient;
         _colaboradorRepository = colaboradorRepository;
@@ -49,6 +51,7 @@ public class ColaboradorService
         _historialRepository = historialRepository;
         _accionesCambio = accionesCambio ?? [];
         _reingreso = reingreso ?? new ReingresoColaborador(colaboradorRepository, historialRepository);
+        _vacanteRepository = vacanteRepository;
     }
 
 
@@ -352,6 +355,7 @@ public class ColaboradorService
         {
             Console.WriteLine($"Colaborador con ID Buk: {idEmployeeBuk} no existe en la base de datos. Procediendo a registrar como nuevo colaborador.");
             await ProcesarJobHireAsync(idEmployeeBuk, colaborador);
+            await GuardarVacanteAsync(idEmployeeBuk, eventType, colaborador, colaborador.IdColaborador);
             return null;
         }
 
@@ -359,6 +363,7 @@ public class ColaboradorService
         var cambios = ColaboradorComparador.Comparar(colaboradorDB, colaborador);
         await _colaboradorRepository.Actualizar(colaborador);
         await EjecutarAccionesAsync(idEmployeeBuk, eventType, colaborador, cambios);
+        await GuardarVacanteAsync(idEmployeeBuk, eventType, colaborador, colaboradorDB.Personal);
 
         string? detalle = cambios.Count > 0 ? $"Cambios: {string.Join("; ", cambios)}" : null;
         Console.WriteLine($"Cambios detectados: {detalle ?? "Ninguno"}");
@@ -463,6 +468,31 @@ public class ColaboradorService
                     await RegistrarBitacoraAsync(BitacoraDTO.Error(idEmployeeBuk, eventType, $"Error en {accion.GetType().Name} ({cambio}): {ex.GetBaseException().Message}"));
                 }
             }
+        }
+    }
+
+    // Upsert en Buk.dbo.PersonalVacante con la vacante de #Solicitud. Un valor vacío o no numérico
+    // se omite sin tocar la tabla; una falla se registra en bitácora sin romper el webhook.
+    private async Task GuardarVacanteAsync(long idEmployeeBuk, string eventType, ColaboradorDTO colaborador, string personal)
+    {
+        if (_vacanteRepository is null)
+            return;
+
+        int? idVacante = colaborador.ObtenerIdVacante();
+        if (idVacante is null)
+        {
+            if (!string.IsNullOrWhiteSpace(colaborador.Id_Vacante))
+                EventLogger.Info("personal_vacante_omitida", new { idEmployeeBuk, valor = colaborador.Id_Vacante });
+            return;
+        }
+
+        try
+        {
+            await _vacanteRepository.GuardarPersonalVacante(idVacante.Value, personal, checked((int)idEmployeeBuk));
+        }
+        catch (Exception ex)
+        {
+            await RegistrarBitacoraAsync(BitacoraDTO.Error(idEmployeeBuk, eventType, $"Error al guardar PersonalVacante: {ex.GetBaseException().Message}"));
         }
     }
 

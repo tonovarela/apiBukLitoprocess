@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using apiBukLitoprocess.DTOs;
 using apiBukLitoprocess.responseApi;
 
@@ -151,9 +152,22 @@ public static class ColaboradorExtensions
             FechaAntiguedad=colaborador.active_since,
             esBecario = colaborador.current_job?.role?.name?.ToLower().Contains("becario") ?? false,
         
-            
+
 
         };
+    }
+
+    // Convierte Id_Vacante (#Solicitud de Buk) a int. Solo acepta enteros positivos sin signo ni
+    // decimales; vacío, no numérico, 0 o un valor que desborda int devuelven null.
+    public static int? ObtenerIdVacante(this ColaboradorDTO colaborador)
+    {
+        var valor = colaborador.Id_Vacante?.Trim();
+        if (string.IsNullOrEmpty(valor))
+            return null;
+
+        return int.TryParse(valor, NumberStyles.None, CultureInfo.InvariantCulture, out var idVacante) && idVacante > 0
+            ? idVacante
+            : null;
     }
 
 }

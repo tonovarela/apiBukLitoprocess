@@ -1,6 +1,6 @@
 # SPEC 03 — Guardar la vacante del colaborador en `PersonalVacante` al procesar el webhook
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 02 (reutiliza `IVacanteRepository` / `VacanteRepository` y su patrón de upsert)
 > **Fecha:** 2026-11-30
 > **Objetivo:** Que, cuando el webhook (`employee_update` o `job_movement`) actualice o dé de alta a un colaborador, se haga un upsert por `id_colaborador` en `Buk.dbo.PersonalVacante` con la vacante de `#Solicitud`, su clave `personal` de Intelisis y su id de Buk.
