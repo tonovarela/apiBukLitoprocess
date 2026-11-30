@@ -15,7 +15,8 @@ namespace apiBukLitoprocess.Services;
 public class ReclutamientoService
 {
     /// <summary>Fecha usada para el filtro "from" de Buk cuando el endpoint no recibe una.</summary>
-    public static readonly DateOnly FechaDesdePorDefecto = new(2026, 1, 1);
+    public static readonly DateOnly FechaDesdePorDefecto = DateOnly.FromDateTime(DateTime.Now.AddMonths(-12));
+    
 
     private const string RutaProcesosSeleccion = "recruiting/selection_processes";
 
