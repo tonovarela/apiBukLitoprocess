@@ -1,6 +1,6 @@
 services:
   api:
-    image: tonovarela/apibuklitoprocess:7.0.1
+    image: tonovarela/apibuklitoprocess:9.0.6
     build:
       context: .
       dockerfile: Dockerfile

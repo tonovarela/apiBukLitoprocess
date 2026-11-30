@@ -26,7 +26,7 @@ public Task InsertarBitacora(BitacoraDTO bitacora);
 
 public Task<int> ObtenerSiguienteClavePersonal(bool esBecario);
 
-public Task RegistrarBaja(string idPersonalBuk, string conceptoBaja,string fechaBaja);
+//public Task RegistrarBaja(string idPersonalBuk, string conceptoBaja,string fechaBaja);
 
 
 
