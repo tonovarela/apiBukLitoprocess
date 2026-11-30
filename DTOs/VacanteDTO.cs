@@ -8,5 +8,8 @@ namespace apiBukLitoprocess.DTOs
 
         public required string estatus { get; set; }
         public DateOnly fecha_registro { get; set; }
+
+        public string? motivo { get; set; }
+        
     }
 }

@@ -30,7 +30,8 @@ public static class VacanteExtensions
             id_vacante = checked((int)vacante.id),
             nombre = vacante.role?.name?.Trim().ToUpperInvariant() ?? string.Empty,
             estatus = vacante.status ?? string.Empty,
-            fecha_registro = DateOnly.FromDateTime(creadoMx.DateTime)
+            fecha_registro = DateOnly.FromDateTime(creadoMx.DateTime),
+            motivo = vacante.reason?.Trim() ?? string.Empty
         };
     }
 }

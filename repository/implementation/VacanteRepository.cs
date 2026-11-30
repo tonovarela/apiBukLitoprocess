@@ -56,14 +56,15 @@ public class VacanteRepository : IVacanteRepository
         UPDATE Buk.dbo.Vacante WITH (UPDLOCK, SERIALIZABLE)
         SET puesto = @Puesto,
             estado = @Estado,
+            motivo = @Motivo,
             fecha_registro = @FechaRegistro
         WHERE id_vacante = @IdVacante;
 
         SET @actualizadas = @@ROWCOUNT;
 
         IF @actualizadas = 0
-            INSERT INTO Buk.dbo.Vacante (id_vacante, puesto, estado, fecha_registro)
-            VALUES (@IdVacante, @Puesto, @Estado, @FechaRegistro);
+            INSERT INTO Buk.dbo.Vacante (id_vacante, puesto, estado, motivo, fecha_registro)
+            VALUES (@IdVacante, @Puesto, @Estado, @Motivo, @FechaRegistro);
 
         SELECT @actualizadas;";
 
@@ -74,6 +75,7 @@ public class VacanteRepository : IVacanteRepository
             cmd.Parameters.Add("@Puesto", SqlDbType.VarChar, 250);
             cmd.Parameters.Add("@Estado", SqlDbType.VarChar, 50);
             cmd.Parameters.Add("@FechaRegistro", SqlDbType.DateTime);
+            cmd.Parameters.Add("@Motivo", SqlDbType.VarChar, 250);
 
             int insertadas = 0, actualizadas = 0;
             foreach (var v in vacantes)
@@ -82,6 +84,7 @@ public class VacanteRepository : IVacanteRepository
                 cmd.Parameters["@Puesto"].Value = v.nombre;
                 cmd.Parameters["@Estado"].Value = v.estatus;
                 cmd.Parameters["@FechaRegistro"].Value = v.fecha_registro.ToDateTime(TimeOnly.MinValue);
+                cmd.Parameters["@Motivo"].Value = v.motivo ?? string.Empty;
 
                 var filas = Convert.ToInt32(await cmd.ExecuteScalarAsync());
                 if (filas == 0)

@@ -31,6 +31,9 @@ public class VacanteRest
 
     [JsonPropertyName("created_at")]
     public DateTimeOffset? created_at { get; set; }
+
+    [JsonPropertyName("reason")]
+    public string? reason { get; set; }
 }
 
 public class RolVacanteRest
