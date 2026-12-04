@@ -1,6 +1,6 @@
 # SPEC 05 — Saldos de vacaciones de los empleados activos desde Buk
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** Ninguna (reutiliza `ResponseListColaborador`, `RestClientService` y `ApiClientNames.Buk`)
 > **Fecha:** 2026-12-02
 > **Objetivo:** Que `GET /api/colaborador/vacaciones/saldos` descargue de Buk a todos los empleados activos, consulte el saldo de vacaciones de cada uno y devuelva una lista de `SaldoVacacionesDTO` (`id`, `full_name`, `rfc`, `idColaborador`, `stock` y un stock por tipo), lista para guardarse en una tabla de SQL Server.
