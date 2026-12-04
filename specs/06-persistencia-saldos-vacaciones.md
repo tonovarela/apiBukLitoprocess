@@ -1,6 +1,6 @@
 # SPEC 06 — Guardar los saldos de vacaciones en `Buk.dbo.SaldoVacaciones`
 
-> **Estado:** Aprobado
+> **Estado:** Implementada
 > **Depende de:** SPEC 05 (implementa `ISaldoVacacionesRepository` y su contrato)
 > **Fecha:** 2026-12-04
 > **Objetivo:** Que `GET /api/colaborador/vacaciones/saldos` reemplace el contenido de `Buk.dbo.SaldoVacaciones` con los saldos que trae de Buk, mediante una clase nueva `SaldoVacacionesRepository` registrada en DI.
