@@ -108,6 +108,7 @@ repository/
   AusenciaRepository.cs
   ColaboradorRepository.cs
   HistorialRepository.cs
+  SaldoVacacionesRepository.cs
   VacanteRepository.cs
  interfaces/
   IAsistenciaRepository.cs
