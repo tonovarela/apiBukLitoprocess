@@ -74,6 +74,7 @@ DTOs/
  ColaboradorDTO.cs
  JornadaDTO.cs
  ResultadoPersonalVacante.cs
+ SaldoVacacionesDTO.cs
  SolicitudDTO.cs
  VacanteDTO.cs
 helpers/
@@ -88,6 +89,7 @@ mappers/
  ChecadaExtensions.cs
  ColaboradorExtensions.cs
  JornadaExtensions.cs
+ SaldoVacacionesExtensions.cs
  SolicitudExtensions.cs
  VacanteExtensions.cs
 Models/
@@ -97,6 +99,7 @@ obj/Debug/net8.0/
  .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
  apiBukLitoprocess.AssemblyInfo.cs
  apiBukLitoprocess.GlobalUsings.g.cs
+ apiBukLitoprocess.MvcApplicationPartsAssemblyInfo.cs
 Payloads/
  WebhookPayload.cs
  WebhookPayloadBody.cs
@@ -112,6 +115,7 @@ repository/
   IAusenciaRepository.cs
   IColaboradorRepository.cs
   IHistorialRepository.cs
+  ISaldoVacacionesRepository.cs
   IVacanteRepository.cs
 ResponseApi/
  Pagination.cs
@@ -124,6 +128,7 @@ ResponseApi/
  ResponseListColaborador.cs
  ResponsePermiso.cs
  ResponseVacaciones.cs
+ ResponseVacacionesDisponibles.cs
  ResponseVacante.cs
 Services/
  Acciones/
@@ -141,6 +146,7 @@ Services/
  ColaboradorService.cs
  ReclutamientoService.cs
  RestClientService.cs
+ SaldoVacacionesService.cs
 Program.cs
 
 [frameworkPacks]

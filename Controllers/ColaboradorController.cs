@@ -12,10 +12,15 @@ public class ColaboradorController : ControllerBase
 {
     private readonly ColaboradorService _colaboradorService;
     private readonly AsistenciaService _asistenciaService;
-    public ColaboradorController(ColaboradorService colaboradorService, AsistenciaService asistenciaService)
+    private readonly SaldoVacacionesService _saldoVacacionesService;
+    public ColaboradorController(
+        ColaboradorService colaboradorService,
+        AsistenciaService asistenciaService,
+        SaldoVacacionesService saldoVacacionesService)
     {
         _colaboradorService = colaboradorService;
         _asistenciaService = asistenciaService;
+        _saldoVacacionesService = saldoVacacionesService;
     }
 
     [HttpPost("webhook")]
@@ -117,6 +122,32 @@ public class ColaboradorController : ControllerBase
                 success = true, 
                 statusCode = 200,
                 data = vacaciones
+            });
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.GetBaseException().Message);
+            return StatusCode(500, new
+            {
+                success = false,
+                statusCode = 500,
+                message = "Internal server error"
+            });
+        }
+    }
+
+    [HttpGet("vacaciones/saldos")]
+    public async Task<IActionResult> GetSaldosVacaciones()
+    {
+        try
+        {
+            var saldos = await _saldoVacacionesService.ObtenerSaldos();
+            return Ok(new
+            {
+                success = true,
+                statusCode = 200,
+                total = saldos.Count,
+                data = saldos
             });
         }
         catch (Exception e)

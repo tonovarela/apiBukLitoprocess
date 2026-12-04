@@ -39,6 +39,7 @@ builder.Services.AddSingleton<DbConnectionFactory>();
 builder.Services.AddScoped<ColaboradorService>();
 builder.Services.AddScoped<AsistenciaService>();
 builder.Services.AddScoped<ReclutamientoService>();
+builder.Services.AddScoped<SaldoVacacionesService>();
 
 builder.Services.AddScoped<IColaboradorRepository, ColaboradorRepository>();
 builder.Services.AddScoped<IAsistenciaRepository, AsistenciaRepository>();
