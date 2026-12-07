@@ -1,6 +1,6 @@
 # SPEC 07 — Carpetas de código y namespaces en minúsculas
 
-> **Estado:** Borrador
+> **Estado:** Aprobado
 > **Depende de:** Ninguna
 > **Fecha:** 2026-12-07
 > **Objetivo:** Que todas las carpetas de código de la API estén en minúsculas y que cada namespace sea `apiBukLitoprocess.` seguido de la ruta de su carpeta, sin cambiar el comportamiento de la API.
