@@ -1,5 +1,5 @@
 
-namespace apiBukLitoprocess.DTOs
+namespace apiBukLitoprocess.dtos
 {
     public class VacanteDTO
     {

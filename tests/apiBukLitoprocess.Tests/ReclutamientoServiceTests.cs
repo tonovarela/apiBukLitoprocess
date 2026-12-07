@@ -1,8 +1,7 @@
 using System.Net;
-using apiBukLitoprocess.Clases;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.repository.interfaces;
-using apiBukLitoprocess.Services;
+using apiBukLitoprocess.services;
 using Moq;
 using Xunit;
 

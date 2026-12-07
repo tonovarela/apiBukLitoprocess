@@ -1,12 +1,12 @@
 
 using System.Data;
-using apiBukLitoprocess.conf;
+
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Options;
 
 
 
-namespace apiBukLitoprocess.Data;
+
+namespace apiBukLitoprocess.data;
 
 public class DbConnectionFactory
 {

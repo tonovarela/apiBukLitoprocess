@@ -1,4 +1,4 @@
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.responseApi;
 
 namespace apiBukLitoprocess.mappers;

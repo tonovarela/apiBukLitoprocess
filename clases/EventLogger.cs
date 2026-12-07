@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json;
 
-namespace apiBukLitoprocess.Clases;
+namespace apiBukLitoprocess.clases;
 
 public static class EventLogger
 {

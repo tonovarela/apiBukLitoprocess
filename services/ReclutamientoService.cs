@@ -1,12 +1,12 @@
 using System.Globalization;
-using apiBukLitoprocess.Clases;
+using apiBukLitoprocess.clases;
 using apiBukLitoprocess.conf;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.mappers;
 using apiBukLitoprocess.repository.interfaces;
 using apiBukLitoprocess.responseApi;
 
-namespace apiBukLitoprocess.Services;
+namespace apiBukLitoprocess.services;
 
 /// <summary>
 /// Lógica de negocio del módulo de reclutamiento de Buk.

@@ -1,5 +1,5 @@
 using System.Text.Json;
-namespace apiBukLitoprocess.Clases;
+namespace apiBukLitoprocess.services;
 
 public class RestClientService
 {    

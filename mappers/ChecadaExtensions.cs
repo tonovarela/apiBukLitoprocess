@@ -1,7 +1,7 @@
 
 using System.Security.Cryptography;
 using System.Text;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.helpers;
 using apiBukLitoprocess.responseApi;
 

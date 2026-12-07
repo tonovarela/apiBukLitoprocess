@@ -1,7 +1,7 @@
 
 using System.Globalization;
-using apiBukLitoprocess.Data;
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.data;
+using apiBukLitoprocess.models;
 using apiBukLitoprocess.repository.interfaces;
 using Microsoft.Data.SqlClient;
 

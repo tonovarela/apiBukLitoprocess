@@ -1,7 +1,7 @@
-using apiBukLitoprocess.DTOs;
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.dtos;
+using apiBukLitoprocess.models;
 using apiBukLitoprocess.repository.interfaces;
-using apiBukLitoprocess.Services.Acciones;
+using apiBukLitoprocess.services.acciones;
 using Moq;
 using Xunit;
 

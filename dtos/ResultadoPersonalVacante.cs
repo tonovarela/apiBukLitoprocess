@@ -1,4 +1,4 @@
-namespace apiBukLitoprocess.DTOs;
+namespace apiBukLitoprocess.dtos;
 
 public enum ResultadoPersonalVacante
 {

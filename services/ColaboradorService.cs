@@ -1,19 +1,20 @@
 using System.Net;
 using System.Text.Json;
-using apiBukLitoprocess.Clases;
+using apiBukLitoprocess.clases;
+using apiBukLitoprocess.payloads;
 using apiBukLitoprocess.conf;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 
 using apiBukLitoprocess.mappers;
-using apiBukLitoprocess.Models;
-using apiBukLitoprocess.Services.Acciones;
+using apiBukLitoprocess.models;
+using apiBukLitoprocess.services.acciones;
 using apiBukLitoprocess.repository.interfaces;
 using apiBukLitoprocess.responseApi;
 using apiBukLitoprocess.helpers;
-using apiBukLitoprocess.Services.Reingreso;
+using apiBukLitoprocess.services.reingreso;
 
 
-namespace apiBukLitoprocess.Services;
+namespace apiBukLitoprocess.services;
 
 public record GetColaboradorResult(bool IsError, int StatusCode, string? ErrorMessage, ColaboradorDTO? colaborador)
 {

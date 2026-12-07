@@ -1,7 +1,7 @@
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.repository.interfaces;
 
-namespace apiBukLitoprocess.Services.Reingreso;
+namespace apiBukLitoprocess.services.reingreso;
 
 public class ReingresoColaborador : IReingresoColaborador
 {

@@ -1,12 +1,12 @@
 using System.Net;
-using apiBukLitoprocess.Clases;
+using apiBukLitoprocess.clases;
 using apiBukLitoprocess.conf;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.mappers;
 using apiBukLitoprocess.repository.interfaces;
 using apiBukLitoprocess.responseApi;
 
-namespace apiBukLitoprocess.Services;
+namespace apiBukLitoprocess.services;
 
 /// <summary>
 /// Obtiene de Buk el saldo de vacaciones de todos los empleados activos (SPEC 05).

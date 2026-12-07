@@ -1,6 +1,6 @@
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 
-namespace apiBukLitoprocess.Services.Reingreso;
+namespace apiBukLitoprocess.services.reingreso;
 
 public enum EstadoReingreso
 {

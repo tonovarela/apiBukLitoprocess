@@ -1,7 +1,7 @@
 
 using System.Text.Json.Serialization;
 
-namespace apiBukLitoprocess.Clases;
+namespace apiBukLitoprocess.payloads;
 
 public class WebhookPayload
 {

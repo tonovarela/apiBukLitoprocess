@@ -1,7 +1,7 @@
-using apiBukLitoprocess.Services;
+using apiBukLitoprocess.services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace apiBukLitoprocess.Controllers;
+namespace apiBukLitoprocess.controllers;
 
 [ApiController]
 [Route("api/reclutamiento")]

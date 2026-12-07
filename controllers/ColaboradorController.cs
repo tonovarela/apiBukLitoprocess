@@ -1,10 +1,10 @@
 
-using apiBukLitoprocess.Clases;
+using apiBukLitoprocess.payloads;
 using Microsoft.AspNetCore.Mvc;
-using apiBukLitoprocess.Services;
+using apiBukLitoprocess.services;
 using Microsoft.Identity.Client;
 
-namespace apiBukLitoprocess.Controllers;
+namespace apiBukLitoprocess.controllers;
 
 [ApiController]
 [Route("api/colaborador")]

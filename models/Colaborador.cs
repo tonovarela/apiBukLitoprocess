@@ -1,6 +1,6 @@
 using System;
 
-namespace apiBukLitoprocess.Models
+namespace apiBukLitoprocess.models
 {
     public class Colaborador
     {

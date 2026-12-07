@@ -1,6 +1,6 @@
 using System.Globalization;
-using apiBukLitoprocess.DTOs;
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.dtos;
+using apiBukLitoprocess.models;
 
 namespace apiBukLitoprocess.helpers;
 

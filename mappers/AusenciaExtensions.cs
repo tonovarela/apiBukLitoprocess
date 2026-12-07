@@ -1,5 +1,5 @@
 using System;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 using System.Globalization;
 using apiBukLitoprocess.responseApi;
 

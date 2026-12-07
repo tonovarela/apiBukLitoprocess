@@ -1,11 +1,10 @@
-using apiBukLitoprocess.Clases;
 using apiBukLitoprocess.conf;
-using apiBukLitoprocess.Data;
+using apiBukLitoprocess.data;
 using apiBukLitoprocess.repository.implementation;
 using apiBukLitoprocess.repository.interfaces;
-using apiBukLitoprocess.Services;
-using apiBukLitoprocess.Services.Acciones;
-using apiBukLitoprocess.Services.Reingreso;
+using apiBukLitoprocess.services;
+using apiBukLitoprocess.services.acciones;
+using apiBukLitoprocess.services.reingreso;
 using Microsoft.AspNetCore.HttpOverrides;
 using Serilog;
 using Serilog.Filters;

@@ -1,11 +1,11 @@
 using System.Net;
-using apiBukLitoprocess.Clases;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.payloads;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.helpers;
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.models;
 using apiBukLitoprocess.repository.interfaces;
-using apiBukLitoprocess.Services;
-using apiBukLitoprocess.Services.Acciones;
+using apiBukLitoprocess.services;
+using apiBukLitoprocess.services.acciones;
 using Moq;
 using Xunit;
 

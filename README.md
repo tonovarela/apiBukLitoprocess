@@ -47,8 +47,8 @@ dotnet test
 
 ## Estructura del proyecto
 - `controllers/` — endpoints de la API.
-- `Services/` — lógica de negocio (`ColaboradorService`, `AsistenciaService`, `RestClientService`).
-- `DTOs/` — objetos de transferencia.
+- `services/` — lógica de negocio (`ColaboradorService`, `AsistenciaService`, `RestClientService`).
+- `dtos/` — objetos de transferencia.
 - `mappers/` — mapeo de respuestas de Buk a DTOs.
 - `responseApi/` — modelos de las respuestas de Buk.
 - `repository/` — acceso a datos (interfaces e implementación).

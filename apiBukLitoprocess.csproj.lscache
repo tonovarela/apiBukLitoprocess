@@ -58,15 +58,15 @@ TemporaryDependencyNodeTargetIdentifier=net8.0
 /warnaserror+:NU1605,SYSLIB0011
 
 [sourceFiles]
-Clases/EventLogger.cs
+clases/EventLogger.cs
 conf/
  ApiClientNames.cs
  ApiSettings.cs
-Controllers/
+controllers/
  ColaboradorController.cs
  ReclutamientoController.cs
-Data/DbConnectionFactory.cs
-DTOs/
+data/DbConnectionFactory.cs
+dtos/
  AsistenciaDTO.cs
  AusenciaDTO.cs
  BitacoraDTO.cs
@@ -92,14 +92,15 @@ mappers/
  SaldoVacacionesExtensions.cs
  SolicitudExtensions.cs
  VacanteExtensions.cs
-Models/
+models/
  CambioColaborador.cs
  Colaborador.cs
 obj/Debug/net8.0/
  .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
  apiBukLitoprocess.AssemblyInfo.cs
  apiBukLitoprocess.GlobalUsings.g.cs
-Payloads/
+ apiBukLitoprocess.MvcApplicationPartsAssemblyInfo.cs
+payloads/
  WebhookPayload.cs
  WebhookPayloadBody.cs
 repository/
@@ -117,7 +118,7 @@ repository/
   IHistorialRepository.cs
   ISaldoVacacionesRepository.cs
   IVacanteRepository.cs
-ResponseApi/
+responseApi/
  Pagination.cs
  ResponseAsistencia.cs
  ResponseAusencia.cs
@@ -130,8 +131,8 @@ ResponseApi/
  ResponseVacaciones.cs
  ResponseVacacionesDisponibles.cs
  ResponseVacante.cs
-Services/
- Acciones/
+services/
+ acciones/
   AccionCambioCentroCostos.cs
   AccionCambioHistorialBase.cs
   AccionCambioJornada.cs
@@ -139,7 +140,7 @@ Services/
   AccionCambioReportaA.cs
   AccionCambioSueldoDiario.cs
   IAccionCambioColaborador.cs
- Reingreso/
+ reingreso/
   IReingresoColaborador.cs
   ReingresoColaborador.cs
  AsistenciaService.cs

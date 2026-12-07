@@ -1,4 +1,4 @@
-namespace apiBukLitoprocess.Models;
+namespace apiBukLitoprocess.models;
 
 public enum CampoColaborador
 {

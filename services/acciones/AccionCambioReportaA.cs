@@ -1,7 +1,7 @@
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.models;
 using apiBukLitoprocess.repository.interfaces;
 
-namespace apiBukLitoprocess.Services.Acciones;
+namespace apiBukLitoprocess.services.acciones;
 
 public class AccionCambioReportaA(IHistorialRepository historialRepository)
     : AccionCambioHistorialBase(historialRepository)

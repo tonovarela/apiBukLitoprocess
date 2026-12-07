@@ -1,5 +1,5 @@
 
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.models;
 
 namespace apiBukLitoprocess.repository.interfaces
 {

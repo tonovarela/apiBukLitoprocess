@@ -1,4 +1,4 @@
-namespace apiBukLitoprocess.DTOs;
+namespace apiBukLitoprocess.dtos;
 
 /// <summary>
 /// Saldo de vacaciones de un empleado activo de Buk.

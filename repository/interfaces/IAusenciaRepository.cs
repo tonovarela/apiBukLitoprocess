@@ -1,5 +1,5 @@
 using System;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.dtos;
 
 namespace apiBukLitoprocess.repository.interfaces;
 

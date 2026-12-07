@@ -1,7 +1,7 @@
-using apiBukLitoprocess.Data;
-using apiBukLitoprocess.DTOs;
+using apiBukLitoprocess.data;
+using apiBukLitoprocess.dtos;
 using apiBukLitoprocess.helpers;
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.models;
 using apiBukLitoprocess.repository.interfaces;
 using System.Data;
 using Microsoft.Data.SqlClient;

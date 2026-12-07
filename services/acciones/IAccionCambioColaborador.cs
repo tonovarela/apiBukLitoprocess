@@ -1,7 +1,7 @@
-using apiBukLitoprocess.DTOs;
-using apiBukLitoprocess.Models;
+using apiBukLitoprocess.dtos;
+using apiBukLitoprocess.models;
 
-namespace apiBukLitoprocess.Services.Acciones;
+namespace apiBukLitoprocess.services.acciones;
 
 /// <summary>
 /// Acción que se ejecuta cuando cambia un campo del colaborador al procesar
