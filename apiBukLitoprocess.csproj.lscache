@@ -99,7 +99,6 @@ obj/Debug/net8.0/
  .NETCoreApp,Version=v8.0.AssemblyAttributes.cs
  apiBukLitoprocess.AssemblyInfo.cs
  apiBukLitoprocess.GlobalUsings.g.cs
- apiBukLitoprocess.MvcApplicationPartsAssemblyInfo.cs
 payloads/
  WebhookPayload.cs
  WebhookPayloadBody.cs
